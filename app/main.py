@@ -1,29 +1,43 @@
+
 from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
-
 from sqlalchemy import text
 
-
+# Import the database session dependency
 from app.database import get_db
 
+# Import routers for different API modules
+from app.routes import user, account
+
+
+# Create the main FastAPI application
 app = FastAPI(
-    title="Account Management System",
-    description="A RESTAPI for managing users, account and transaction",
+    title="Account Management System API",
+    description="A REST API for managing users, accounts and transactions",
     version="1.0.0"
 )
 
 
+# Register the User and Account routers
+# This makes their endpoints available in the main application
+app.include_router(user.router)
+app.include_router(account.router)
+
+
+# Database health-check endpoint
 @app.get("/health/db")
 def check_database(db: Session = Depends(get_db)):
+    # Execute a simple query to verify database connectivity
     db.execute(text("SELECT 1"))
 
     return {
-        "message" "Postgresql connected successfully"
+        "message": "PostgreSQL connected successfully"
     }
 
 
+# Root endpoint to check whether the API is running
 @app.get("/")
 def home():
     return {
-        "message": "API is running"
+        "message": "Account Management System API is running"
     }
