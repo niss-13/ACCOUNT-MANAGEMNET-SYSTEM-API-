@@ -1,28 +1,30 @@
+
+from datetime import datetime, timedelta, timezone
+
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 
-from sqlalchemy.orm import Session
-
+from app.core.config import settings
 from app.database import get_db
 from app.models import User
-from datetime import datetime, timedelta, timezone
-from jose import jwt
+from sqlalchemy.orm import Session
 
-from app.core.config import settings
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/users/login")
 
 
+# Get the currently logged-in user
 def get_current_user(
-        token: str = Depends(oauth2_scheme),
-        db: Session = Depends(get_db)
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
 ):
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="could not validate credentials",
+        detail="Could not validate credentials",
         headers={"WWW-Authenticate": "Bearer"}
     )
+
     try:
         payload = jwt.decode(
             token,
@@ -48,6 +50,7 @@ def get_current_user(
     return user
 
 
+# Create JWT access token
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
 
@@ -64,3 +67,16 @@ def create_access_token(data: dict) -> str:
     )
 
     return encoded_jwt
+
+
+# Check whether the logged-in user is an admin
+def get_current_admin(
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin access required"
+        )
+
+    return current_user

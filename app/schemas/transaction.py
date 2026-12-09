@@ -22,3 +22,21 @@ class TransactionResponse(BaseModel):
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class TransferRequest(BaseModel):
+    receiver_account_number: str
+    amount: Decimal = Field(
+        gt=0,
+        max_digits=14,
+        decimal_places=2
+    )
+
+
+class TransferResponse(BaseModel):
+    message: str
+    sender_account_number: str
+    receiver_account_number: str
+    amount: Decimal
+    sender_balance: Decimal
+    currency: str

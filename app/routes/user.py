@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User, Account
-from app.schemas.user import UserCreate, UserResponse
+from app.schemas.user import UserCreate, UserResponse, UserUpdate
 from app.core.auth import create_access_token, get_current_user
 from app.core.security import hash_password, generate_account_number, verify_password
 from fastapi.security import OAuth2PasswordRequestForm
@@ -107,4 +107,47 @@ def login_user(
 def get_my_profile(
     current_user: User = Depends(get_current_user)
 ):
+    return current_user
+
+# update the loggedin users profile
+
+
+@router.put("/me", response_model=UserResponse)
+def update_my_profile(
+    user_data: UserUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    # get only fields provided by the user
+    update_data = user_data.model_dump(exclude_unset=True)
+
+    # check the user provided any fields
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No fields provided for update"
+        )
+
+    # check for any null value
+    if any(value is None for value in update_data.values()):
+        raise HTTPException(status_code=400, detail="fields cannot be null")
+
+    # check if email belongs to other user
+    if "email" in update_data:
+        existing_user = db.query(User).filter(
+            User.email == update_data["email"],
+            User.id != current_user.id
+        ).first()
+
+        if existing_user:
+            raise HTTPException(status_code=409, detail="email already exists")
+
+     # Update the provided fields
+    for field, value in update_data.items():
+        setattr(current_user, field, value)
+
+    # Save changes to the database
+    db.commit()
+    db.refresh(current_user)
+
     return current_user

@@ -1,5 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from datetime import datetime
+from decimal import Decimal
 
 # schema fro user registration
 
@@ -14,6 +15,9 @@ class UserLogin(BaseModel):
     email: EmailStr
     password: str
 
+class UserUpdate(BaseModel):
+    full_name: str |None = Field(default=None,min_length=2,max_length=100)
+    email: EmailStr |None = None
 
 # schema for user response
 class UserResponse(BaseModel):
@@ -23,5 +27,9 @@ class UserResponse(BaseModel):
     role: str
     is_active: bool
     created_at: datetime
+
+    account_number: str | None = None
+    balance: Decimal | None = None
+    currency: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
