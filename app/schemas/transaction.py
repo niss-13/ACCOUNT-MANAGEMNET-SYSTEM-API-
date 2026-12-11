@@ -1,17 +1,18 @@
-
 from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
 from decimal import Decimal
 
-
 # Schema for creating a transaction
+
+
 class TransactionCreate(BaseModel):
     sender_account_id: int | None = None
     receiver_account_id: int | None = None
     amount: Decimal = Field(gt=0)
 
-
 # Schema for returning transaction details
+
+
 class TransactionResponse(BaseModel):
     id: int
     sender_account_id: int | None

@@ -1,4 +1,3 @@
-
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -11,8 +10,9 @@ from app.core.auth import get_current_user
 
 router = APIRouter(prefix="/accounts", tags=["Accounts"])
 
-
 # Get the logged-in user's account
+
+
 @router.get("/me", response_model=AccountResponse)
 def get_my_account(
     current_user: User = Depends(get_current_user),
