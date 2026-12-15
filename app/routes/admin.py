@@ -5,9 +5,8 @@ from app.models import User, Account
 from app.schemas.user import UserResponse
 from app.core.auth import get_current_admin
 
-router = APIRouter(prefix="/admin", tags=["Admin"])
-
 # Get all registered users with their account details (Admin only)
+router = APIRouter(prefix="/admin", tags=["Admin"])
 
 
 @router.get("/users", response_model=list[UserResponse])

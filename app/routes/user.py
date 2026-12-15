@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import User, Account
-from app.schemas.user import UserCreate, UserResponse, UserUpdate
+from app.schemas.user import UserCreate, UserResponse, UserUpdate, ChangePassword
 from app.core.auth import create_access_token, get_current_user
 from app.core.security import hash_password, generate_account_number, verify_password
 from fastapi.security import OAuth2PasswordRequestForm
@@ -151,3 +151,42 @@ def update_my_profile(
     db.refresh(current_user)
 
     return current_user
+
+    # Update the provided fields
+    for field, value in update_data.items():
+        setattr(current_user, field, value)
+
+    # Save changes to the database
+    db.commit()
+    db.refresh(current_user)
+
+    return current_user
+
+
+# Change the logged-in user's password
+
+@router.put("/change-password")
+def change_password(
+    password_data: ChangePassword,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    # Verify the current password
+    if not verify_password(
+        password_data.current_password,
+        current_user.hashed_password
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Current password is incorrect"
+        )
+
+    # Hash the new password
+    new_hashed_password = hash_password(password_data.new_password)
+
+    # Update the password in the database
+    current_user.hashed_password = new_hashed_password
+
+    db.commit()
+
+    return {"message": "Password updated successfully"}
