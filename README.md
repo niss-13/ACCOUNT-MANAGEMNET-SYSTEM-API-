@@ -166,6 +166,3 @@ Import this collection into Postman to test the API endpoints.
 
 The implemented workflows have been manually tested, including authentication, account operations, transaction history, and administrative access.
 
-## Author
-
-Developed as a backend development project using Python, FastAPI, and PostgreSQL.
