@@ -133,6 +133,7 @@ body {
 
 
 
+
 /* =================================
    DARK PLUM SIDEBAR
 ================================= */
@@ -144,6 +145,7 @@ body {
     height: 100vh;
     position: sticky;
     top: 0;
+    flex-shrink: 0;
 
     display: flex;
     flex-direction: column;
@@ -168,10 +170,10 @@ body {
 .brand-icon {
     width: 43px;
     height: 43px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #76566F;
     color: white;
     border-radius: 13px;
@@ -199,72 +201,96 @@ body {
 
 /* NAVIGATION */
 
+.sidebar-section {
+    width: 100%;
+}
+
 .sidebar-label {
     padding-left: 12px;
     margin: 0 0 14px;
-
     color: #BDAABA;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
 }
 
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+.sidebar .sidebar-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
 }
 
-.sidebar-link {
-    display: flex;
+.sidebar .sidebar-nav .sidebar-link {
+    display: flex !important;
+    flex-direction: row !important;
     align-items: center;
+    justify-content: flex-start;
     gap: 13px;
 
-    padding: 13px 14px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+
     border-radius: 11px;
+    background: transparent;
 
     color: #D8C9D5;
-    text-decoration: none;
+    text-decoration: none !important;
     font-size: 14px;
     font-weight: 500;
+    white-space: nowrap;
 
     transition: all 0.2s ease;
 }
 
-.sidebar-link:hover {
+.sidebar .sidebar-nav .sidebar-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar .sidebar-nav .sidebar-link:hover {
     background: #674B61;
     color: #FFFFFF;
 }
 
-.sidebar-link.active {
+.sidebar .sidebar-nav .sidebar-link.active {
     background: #806078;
     color: #FFFFFF;
-    font-weight: 650;
+    font-weight: 600;
 }
 
-.sidebar-link.active svg {
+.sidebar .sidebar-nav .sidebar-link.active svg {
     color: #F0C1CC;
 }
 
 /* BOTTOM SECTION */
 
 .sidebar-bottom {
+    width: 100%;
     margin-top: auto;
 }
 
 .sidebar-divider {
+    width: 100%;
     height: 1px;
     background: #765B70;
     margin-bottom: 16px;
 }
 
-.sidebar-logout {
+.sidebar .sidebar-logout {
     width: 100%;
-    display: flex;
+    min-height: 48px;
+
+    display: flex !important;
+    flex-direction: row !important;
     align-items: center;
+    justify-content: flex-start;
     gap: 13px;
 
-    padding: 13px 14px;
+    padding: 12px 14px;
     border: none;
     border-radius: 11px;
 
@@ -278,7 +304,13 @@ body {
     transition: all 0.2s ease;
 }
 
-.sidebar-logout:hover {
+.sidebar .sidebar-logout svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar .sidebar-logout:hover {
     background: #674B61;
     color: #FFFFFF;
 }
@@ -324,7 +356,6 @@ body {
         display: none;
     }
 }
-
 
 
 /* =================================
