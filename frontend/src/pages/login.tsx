@@ -4,6 +4,7 @@ import API from "../services/api";
 import { useNavigate, Link } from "react-router-dom";
 import type { FormEvent } from "react";
 import axios from "axios";
+import { Eye, EyeOff } from "lucide-react";
 
 interface User {
     role: string;
@@ -14,6 +15,7 @@ function Login() {
     const [password, setPassword] = useState<string>("");
     const [error, setError] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
+    const [showPassword, setShowPassword] = useState<boolean>(false);
 
     const navigate = useNavigate();
 
@@ -89,13 +91,28 @@ function Login() {
                     <div className="form-group">
                         <label>Password</label>
 
-                        <input
-                            type="password"
-                            placeholder="Enter your password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <div className="password-input-container">
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                            >
+                                {showPassword ? (
+                                    <EyeOff size={19} />
+                                ) : (
+                                    <Eye size={19} />
+                                )}
+                            </button>
+                        </div>
                     </div>
 
                     {error && (
@@ -119,3 +136,4 @@ function Login() {
 }
 
 export default Login;
+
