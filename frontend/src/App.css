@@ -873,6 +873,9 @@ button:disabled {
     gap: 12px;
 }
 
+
+/* PASSWORD VISIBILITY */
+
 .password-input-container {
     position: relative;
     width: 100%;
@@ -880,22 +883,34 @@ button:disabled {
 
 .password-input-container input {
     width: 100%;
-    box-sizing: border-box;
-    padding-right: 45px;
+    padding: 14px 45px 14px 15px;
 }
 
-.password-toggle {
+.login-card .password-input-container .password-toggle {
     position: absolute;
     top: 50%;
     right: 12px;
     transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    color: #563B50;
-    cursor: pointer;
+
+    width: auto;
+    height: auto;
     padding: 5px;
+    margin: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background: transparent;
+    color: #563B50;
+    border: none;
+    border-radius: 0;
+
+    cursor: pointer;
     z-index: 2;
+}
+
+.login-card .password-input-container .password-toggle:hover {
+    background: transparent;
+    color: #80518F;
 }
