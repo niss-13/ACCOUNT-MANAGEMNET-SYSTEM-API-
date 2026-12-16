@@ -134,15 +134,16 @@ body {
 
 
 
+
 /* =================================
    DARK PLUM SIDEBAR
 ================================= */
 
 .sidebar {
-    width: 255px;
-    min-width: 255px;
-    min-height: 100vh;
+    width: 270px;
+    min-width: 270px;
     height: 100vh;
+    min-height: 100vh;
     position: sticky;
     top: 0;
     flex-shrink: 0;
@@ -150,7 +151,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    padding: 30px 20px 20px;
+    padding: 32px 22px 22px;
 
     background: #563B50;
     border-right: 1px solid #493044;
@@ -162,27 +163,29 @@ body {
 .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     padding: 0 8px;
-    margin-bottom: 48px;
+    margin-bottom: 52px;
 }
 
 .brand-icon {
-    width: 43px;
-    height: 43px;
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: #76566F;
-    color: white;
+    color: #FFFFFF;
     border-radius: 13px;
 }
 
 .brand-text h2 {
     margin: 0;
     color: #FFFFFF;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.5px;
 }
@@ -192,11 +195,11 @@ body {
 }
 
 .brand-text p {
-    margin: 4px 0 0;
+    margin: 5px 0 0;
+    color: #C2AEBF;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    color: #C2AEBF;
 }
 
 /* NAVIGATION */
@@ -207,7 +210,8 @@ body {
 
 .sidebar-label {
     padding-left: 12px;
-    margin: 0 0 14px;
+    margin: 0 0 15px;
+
     color: #BDAABA;
     font-size: 10px;
     font-weight: 700;
@@ -215,34 +219,34 @@ body {
 }
 
 .sidebar .sidebar-nav {
-    display: flex !important;
-    flex-direction: column !important;
+    display: flex;
+    flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 9px;
     width: 100%;
 }
 
 .sidebar .sidebar-nav .sidebar-link {
-    display: flex !important;
-    flex-direction: row !important;
+    display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 13px;
+    gap: 14px;
 
     width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
+    min-height: 50px;
+    padding: 13px 15px;
 
     border-radius: 11px;
     background: transparent;
 
     color: #D8C9D5;
-    text-decoration: none !important;
+    text-decoration: none;
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
 
-    transition: all 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sidebar .sidebar-nav .sidebar-link svg {
@@ -277,31 +281,31 @@ body {
     width: 100%;
     height: 1px;
     background: #765B70;
-    margin-bottom: 16px;
+    margin-bottom: 17px;
 }
 
 .sidebar .sidebar-logout {
     width: 100%;
-    min-height: 48px;
+    min-height: 50px;
 
-    display: flex !important;
-    flex-direction: row !important;
+    display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 13px;
+    gap: 14px;
 
-    padding: 12px 14px;
+    padding: 13px 15px;
     border: none;
     border-radius: 11px;
 
     background: transparent;
     color: #E5B6C0;
 
+    font-family: inherit;
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
 
-    transition: all 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .sidebar .sidebar-logout svg {
@@ -316,21 +320,27 @@ body {
 }
 
 .sidebar-version {
-    margin: 18px 0 0;
+    margin: 19px 0 0;
     text-align: center;
     font-size: 10px;
     color: #BDAABA;
 }
 
-/* RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 900px) {
     .sidebar {
-        width: 220px;
-        min-width: 220px;
-        padding: 25px 15px 18px;
+        width: 225px;
+        min-width: 225px;
+        padding: 27px 16px 20px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 38px;
     }
 }
+
+/* MOBILE */
 
 @media (max-width: 600px) {
     .sidebar {
@@ -339,23 +349,36 @@ body {
         height: auto;
         min-height: auto;
         position: relative;
-        padding: 18px;
+
+        padding: 20px;
         border-right: none;
         border-bottom: 1px solid #493044;
     }
 
     .sidebar-brand {
-        margin-bottom: 22px;
+        margin-bottom: 24px;
+    }
+
+    .sidebar .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sidebar .sidebar-nav .sidebar-link {
+        width: auto;
+        flex: 1 1 130px;
     }
 
     .sidebar-bottom {
-        margin-top: 18px;
+        margin-top: 20px;
     }
 
     .sidebar-version {
         display: none;
     }
 }
+
 
 
 /* =================================
