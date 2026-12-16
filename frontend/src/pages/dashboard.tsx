@@ -3,15 +3,24 @@ import { useEffect, useState } from "react";
 import API from "../services/api";
 import axios from "axios";
 import Sidebar from "../components/Sidebar";
+import {
+    Eye,
+    EyeOff,
+    Wallet,
+    ArrowDownLeft,
+    ArrowUpRight,
+    UserRound,
+    Mail,
+    ShieldCheck,
+    X
+} from "lucide-react";
 
-// User data type
 interface User {
     full_name: string;
     email: string;
     role: string;
 }
 
-// Account data type
 interface Account {
     account_number: string;
     balance: string | number;
@@ -58,6 +67,14 @@ function Dashboard() {
 
         fetchUser();
     }, []);
+
+    // Format account balance
+    const formatBalance = (balance: string | number) => {
+        return Number(balance).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    };
 
     // Handle deposit
     const handleDeposit = async () => {
@@ -149,178 +166,310 @@ function Dashboard() {
         }
     };
 
+    // Close both forms and clear messages
+    const closeForms = () => {
+        setShowDeposit(false);
+        setShowWithdraw(false);
+        setDepositAmount("");
+        setWithdrawAmount("");
+        setMessage("");
+        setMessageType("");
+    };
+
     if (loading) {
-        return <p>Loading Dashboard...</p>;
+        return (
+            <div className="dashboard-state">
+                <div className="loading-spinner"></div>
+                <p>Loading your dashboard...</p>
+            </div>
+        );
     }
 
-    if (error) {
-        return <p>{error}</p>;
-    }
-
-    if (!user) {
-        return <p>Unable to load user details.</p>;
+    if (error || !user) {
+        return (
+            <div className="dashboard-state">
+                <p>{error || "Unable to load user details."}</p>
+            </div>
+        );
     }
 
     return (
         <div className="dashboard-layout">
 
-            {/* SIDEBAR */}
-            <Sidebar
-                isAdmin={user.role.toLowerCase() === "admin"}
-            />
+            <Sidebar isAdmin={user.role.toLowerCase() === "admin"} />
 
-            {/* MAIN CONTENT */}
             <main className="dashboard-main">
 
+                {/* HEADER */}
                 <header className="dashboard-header">
                     <div>
-                        <h1>Welcome, {user.full_name}!</h1>
-                        <p>Here's your account overview.</p>
+                        <p className="dashboard-eyebrow">YOUR FINANCIAL SPACE</p>
+                        <h1>Welcome back, {user.full_name.split(" ")[0]}!</h1>
+                        <p className="dashboard-subtitle">
+                            Here's what's happening with your account today.
+                        </p>
+                    </div>
+
+                    <div className="dashboard-user-badge">
+                        <div className="dashboard-user-avatar">
+                            <UserRound size={20} />
+                        </div>
+                        <div>
+                            <strong>{user.full_name}</strong>
+                            <span>{user.role}</span>
+                        </div>
                     </div>
                 </header>
 
-                {/* ACCOUNT SUMMARY */}
+                {/* BALANCE AND ACCOUNT INFORMATION */}
                 {account && (
-                    <section className="account-summary">
+                    <section className="dashboard-overview">
 
+                        {/* BALANCE CARD */}
                         <div className="balance-card">
-                            <p>Available Balance</p>
+                            <div className="balance-card-top">
+                                <div className="balance-card-label">
+                                    <div className="balance-icon">
+                                        <Wallet size={20} />
+                                    </div>
+                                    <span>Available Balance</span>
+                                </div>
 
-                            <button
-                                className="visibility-button"
-                                onClick={() => setShowDetails(!showDetails)}
-                            >
-                                {showDetails ? "Hide Details" : "Show Details"}
-                            </button>
+                                <span className="account-status">
+                                    <span className="status-dot"></span>
+                                    Active Account
+                                </span>
+                            </div>
 
-                            <h2>
-                                {showDetails
-                                    ? `${account.currency} ${Number(account.balance).toLocaleString("en-IN", {
-                                        minimumFractionDigits: 2
-                                    })}`
-                                    : "••••••••"}
-                            </h2>
+                            <div className="balance-amount">
+                                <span>{account.currency}</span>
+                                <h2>
+                                    {showDetails
+                                        ? formatBalance(account.balance)
+                                        : "••••••••"}
+                                </h2>
+                            </div>
 
-                            <p>
-                                Account Number: {showDetails
-                                    ? account.account_number
-                                    : "••••••••••••"}
-                            </p>
+                            <div className="balance-card-bottom">
+                                <div>
+                                    <span className="balance-caption">ACCOUNT NUMBER</span>
+                                    <p>
+                                        {showDetails
+                                            ? account.account_number
+                                            : "•••• •••• ••••"}
+                                    </p>
+                                </div>
+
+                                <button
+                                    className="balance-visibility"
+                                    onClick={() => setShowDetails(!showDetails)}
+                                    aria-label={showDetails ? "Hide account details" : "Show account details"}
+                                >
+                                    {showDetails ? <EyeOff size={17} /> : <Eye size={17} />}
+                                    {showDetails ? "Hide" : "Show"}
+                                </button>
+                            </div>
                         </div>
 
-                        <div className="details-card">
-                            <h3>Account Information</h3>
-                            <p>Name: {user.full_name}</p>
-                            <p>Email: {user.email}</p>
-                            <p>Currency: {account.currency}</p>
+                        {/* ACCOUNT INFORMATION */}
+                        <div className="account-info-card">
+                            <div className="section-heading">
+                                <div>
+                                    <p className="card-eyebrow">ACCOUNT OVERVIEW</p>
+                                    <h3>Account Information</h3>
+                                </div>
+                                <div className="info-heading-icon">
+                                    <ShieldCheck size={21} />
+                                </div>
+                            </div>
+
+                            <div className="account-info-item">
+                                <div className="info-icon">
+                                    <UserRound size={18} />
+                                </div>
+                                <div>
+                                    <span>Account Holder</span>
+                                    <strong>{user.full_name}</strong>
+                                </div>
+                            </div>
+
+                            <div className="account-info-item">
+                                <div className="info-icon">
+                                    <Mail size={18} />
+                                </div>
+                                <div>
+                                    <span>Email Address</span>
+                                    <strong>{user.email}</strong>
+                                </div>
+                            </div>
+
+                            <div className="account-info-item">
+                                <div className="info-icon">
+                                    <Wallet size={18} />
+                                </div>
+                                <div>
+                                    <span>Account Currency</span>
+                                    <strong>{account.currency}</strong>
+                                </div>
+                            </div>
                         </div>
 
                     </section>
                 )}
 
-                {/* ACCOUNT ACTIONS */}
-                <div className="account-actions">
+                {/* QUICK ACTIONS */}
+                <section className="dashboard-actions-section">
+                    <div className="dashboard-section-title">
+                        <div>
+                            <p className="card-eyebrow">MANAGE YOUR MONEY</p>
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <p>Choose an action to get started.</p>
+                    </div>
 
-                    <button
-                        onClick={() => {
-                            setShowDeposit(true);
-                            setShowWithdraw(false);
-                            setMessage("");
-                            setMessageType("");
-                        }}
-                    >
-                        Deposit
-                    </button>
+                    <div className="dashboard-action-grid">
 
-                    <button
-                        onClick={() => {
-                            setShowWithdraw(true);
-                            setShowDeposit(false);
-                            setMessage("");
-                            setMessageType("");
-                        }}
-                    >
-                        Withdraw
-                    </button>
-
-                </div>
-
-                {/* DEPOSIT FORM */}
-                {showDeposit && (
-                    <div className="deposit-form">
-                        <h3>Deposit Money</h3>
-
-                        <input
-                            type="number"
-                            min="0.01"
-                            step="0.01"
-                            placeholder="Enter amount"
-                            value={depositAmount}
-                            disabled={depositLoading}
-                            onChange={(e) => setDepositAmount(e.target.value)}
-                        />
-
-                        <button onClick={handleDeposit} disabled={depositLoading}>
-                            {depositLoading ? "Processing..." : "Deposit"}
+                        <button
+                            className="dashboard-action-card deposit-action"
+                            onClick={() => {
+                                closeForms();
+                                setShowDeposit(true);
+                            }}
+                        >
+                            <div className="action-icon">
+                                <ArrowDownLeft size={23} />
+                            </div>
+                            <div className="action-text">
+                                <strong>Deposit Money</strong>
+                                <span>Add money to your account</span>
+                            </div>
+                            <ArrowUpRight className="action-arrow" size={19} />
                         </button>
 
                         <button
-                            disabled={depositLoading}
+                            className="dashboard-action-card withdraw-action"
                             onClick={() => {
-                                setShowDeposit(false);
-                                setDepositAmount("");
-                                setMessage("");
-                                setMessageType("");
+                                closeForms();
+                                setShowWithdraw(true);
                             }}
                         >
-                            Cancel
+                            <div className="action-icon">
+                                <ArrowUpRight size={23} />
+                            </div>
+                            <div className="action-text">
+                                <strong>Withdraw Money</strong>
+                                <span>Take money out of your account</span>
+                            </div>
+                            <ArrowUpRight className="action-arrow" size={19} />
                         </button>
 
+                    </div>
+                </section>
+
+                {/* DEPOSIT FORM */}
+                {showDeposit && (
+                    <section className="money-form-card">
+                        <div className="money-form-header">
+                            <div>
+                                <p className="card-eyebrow">ADD FUNDS</p>
+                                <h3>Deposit Money</h3>
+                            </div>
+                            <button className="form-close-button" onClick={closeForms}>
+                                <X size={19} />
+                            </button>
+                        </div>
+
+                        <label htmlFor="deposit-amount">Enter deposit amount</label>
+                        <div className="money-input-wrapper">
+                            <span>{account?.currency}</span>
+                            <input
+                                id="deposit-amount"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="0.00"
+                                value={depositAmount}
+                                disabled={depositLoading}
+                                onChange={(e) => setDepositAmount(e.target.value)}
+                            />
+                        </div>
+
+                        <div className="money-form-buttons">
+                            <button
+                                className="money-submit-button"
+                                onClick={handleDeposit}
+                                disabled={depositLoading}
+                            >
+                                {depositLoading ? "Processing..." : "Confirm Deposit"}
+                            </button>
+                            <button
+                                className="money-cancel-button"
+                                onClick={closeForms}
+                                disabled={depositLoading}
+                            >
+                                Cancel
+                            </button>
+                        </div>
+
                         {message && (
-                            <p className={messageType === "success" ? "success-message" : "error-message"}>
+                            <p className={`money-form-message ${messageType}`}>
                                 {message}
                             </p>
                         )}
-                    </div>
+                    </section>
                 )}
 
                 {/* WITHDRAW FORM */}
                 {showWithdraw && (
-                    <div className="deposit-form">
-                        <h3>Withdraw Money</h3>
+                    <section className="money-form-card">
+                        <div className="money-form-header">
+                            <div>
+                                <p className="card-eyebrow">WITHDRAW FUNDS</p>
+                                <h3>Withdraw Money</h3>
+                            </div>
+                            <button className="form-close-button" onClick={closeForms}>
+                                <X size={19} />
+                            </button>
+                        </div>
 
-                        <input
-                            type="number"
-                            min="0.01"
-                            step="0.01"
-                            placeholder="Enter amount"
-                            value={withdrawAmount}
-                            disabled={withdrawLoading}
-                            onChange={(e) => setWithdrawAmount(e.target.value)}
-                        />
+                        <label htmlFor="withdraw-amount">Enter withdrawal amount</label>
+                        <div className="money-input-wrapper">
+                            <span>{account?.currency}</span>
+                            <input
+                                id="withdraw-amount"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="0.00"
+                                value={withdrawAmount}
+                                disabled={withdrawLoading}
+                                onChange={(e) => setWithdrawAmount(e.target.value)}
+                            />
+                        </div>
 
-                        <button onClick={handleWithdraw} disabled={withdrawLoading}>
-                            {withdrawLoading ? "Processing..." : "Withdraw"}
-                        </button>
-
-                        <button
-                            disabled={withdrawLoading}
-                            onClick={() => {
-                                setShowWithdraw(false);
-                                setWithdrawAmount("");
-                                setMessage("");
-                                setMessageType("");
-                            }}
-                        >
-                            Cancel
-                        </button>
+                        <div className="money-form-buttons">
+                            <button
+                                className="money-submit-button"
+                                onClick={handleWithdraw}
+                                disabled={withdrawLoading}
+                            >
+                                {withdrawLoading ? "Processing..." : "Confirm Withdrawal"}
+                            </button>
+                            <button
+                                className="money-cancel-button"
+                                onClick={closeForms}
+                                disabled={withdrawLoading}
+                            >
+                                Cancel
+                            </button>
+                        </div>
 
                         {message && (
-                            <p className={messageType === "success" ? "success-message" : "error-message"}>
+                            <p className={`money-form-message ${messageType}`}>
                                 {message}
                             </p>
                         )}
-                    </div>
+                    </section>
                 )}
 
             </main>
