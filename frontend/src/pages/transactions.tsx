@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import API from "../services/api";
+import Sidebar from "../components/Sidebar";
 
 interface Transaction {
     id: number;
@@ -15,8 +15,6 @@ interface Transaction {
 }
 
 function Transactions() {
-    const navigate = useNavigate();
-
     const [transactions, setTransactions] = useState<Transaction[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -46,11 +44,6 @@ function Transactions() {
         fetchTransactions();
     }, []);
 
-    const handleLogout = () => {
-        localStorage.removeItem("access_token");
-        navigate("/");
-    };
-
     const filteredTransactions = transactions.filter((transaction) => {
         const matchesType =
             typeFilter === "All" ||
@@ -68,45 +61,7 @@ function Transactions() {
     return (
         <div className="dashboard-layout">
 
-            {/* SIDEBAR */}
-
-            <aside className="sidebar">
-                <h2>MyBank</h2>
-
-                <nav>
-                    <NavLink
-                        to="/dashboard"
-                        className={({ isActive }) =>
-                            isActive ? "active" : ""
-                        }
-                    >
-                        Dashboard
-                    </NavLink>
-
-                    <NavLink
-                        to="/transactions"
-                        className={({ isActive }) =>
-                            isActive ? "active" : ""
-                        }
-                    >
-                        Transactions
-                    </NavLink>
-
-                    <NavLink
-                        to="/transfer"
-                        className={({ isActive }) =>
-                            isActive ? "active" : ""
-                        }
-                    >
-                        Transfer
-                    </NavLink>
-                </nav>
-
-                <button onClick={handleLogout}>Logout</button>
-            </aside>
-
-
-            {/* MAIN CONTENT */}
+            <Sidebar />
 
             <main className="page-content">
 
@@ -114,7 +69,6 @@ function Transactions() {
                     <h1>Transaction History</h1>
                     <p>View and track all your account transactions.</p>
                 </div>
-
 
                 {/* FILTERS */}
 
@@ -170,7 +124,6 @@ function Transactions() {
                     </div>
                 </div>
 
-
                 {/* TRANSACTION TABLE */}
 
                 <div className="page-card">
@@ -203,21 +156,15 @@ function Transactions() {
                                     {filteredTransactions.map((transaction) => (
                                         <tr key={transaction.id}>
                                             <td>#{transaction.id}</td>
-
-                                            <td>
-                                                {transaction.transaction_type}
-                                            </td>
-
+                                            <td>{transaction.transaction_type}</td>
                                             <td>
                                                 ₹{Number(transaction.amount).toFixed(2)}
                                             </td>
-
                                             <td>
                                                 {new Date(
                                                     transaction.created_at
                                                 ).toLocaleString("en-IN")}
                                             </td>
-
                                             <td>
                                                 <span className="transaction-status">
                                                     {transaction.status}
