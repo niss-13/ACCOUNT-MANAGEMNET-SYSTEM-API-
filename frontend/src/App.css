@@ -875,19 +875,21 @@ button:disabled {
 
 .password-input-container {
     position: relative;
-    display: flex;
-    align-items: center;
+    width: 100%;
 }
 
 .password-input-container input {
     width: 100%;
+    box-sizing: border-box;
     padding-right: 45px;
 }
 
 .password-toggle {
     position: absolute;
+    top: 50%;
     right: 12px;
-    background: none;
+    transform: translateY(-50%);
+    background: transparent;
     border: none;
     color: #563B50;
     cursor: pointer;
@@ -895,4 +897,5 @@ button:disabled {
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 2;
 }
