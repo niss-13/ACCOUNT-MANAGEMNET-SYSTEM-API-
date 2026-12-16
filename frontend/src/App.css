@@ -132,64 +132,210 @@ body {
 }
 
 
+
 /* =================================
-   SIDEBAR
+   LIGHT SIDEBAR
 ================================= */
 
 .sidebar {
-    width: 245px;
+    width: 255px;
+    min-width: 255px;
     min-height: 100vh;
-    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 20px 20px;
+
+    background: #FFFCFA;
+    border-right: 1px solid #EFE7E8;
+}
+
+/* BRAND */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    margin-bottom: 48px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     background: #563B50;
     color: white;
-    padding: 35px 22px;
-    display: flex;
-    flex-direction: column;
+    border-radius: 13px;
 }
 
-.sidebar h2 {
-    font-size: 25px;
-    margin: 0 0 50px;
-    letter-spacing: 1px;
-}
-
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.sidebar nav a {
-    display: block;
-    color: #E9DDE5;
-    text-decoration: none;
-    padding: 14px 16px;
+.brand-text h2 {
     margin: 0;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: 0.2s;
-    font-size: 15px;
-}
-
-.sidebar nav a:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.sidebar nav a.active {
-    background: #80647B;
-    color: white;
-}
-
-.sidebar button {
-    margin-top: auto;
-    padding: 13px;
-    border: none;
-    border-radius: 9px;
-    background: #D9A0A9;
     color: #563B50;
-    font-weight: 600;
-    cursor: pointer;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
+
+.brand-text h2 span {
+    color: #D18E9C;
+}
+
+.brand-text p {
+    margin: 4px 0 0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #A69AA2;
+}
+
+/* NAVIGATION */
+
+.sidebar-label {
+    padding-left: 12px;
+    margin: 0 0 14px;
+
+    color: #AA9EA6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 14px;
+    border-radius: 11px;
+
+    color: #776A73;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-link svg {
+    flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+    background: #F8F0F2;
+    color: #563B50;
+}
+
+.sidebar-link.active {
+    background: #F3E7EB;
+    color: #563B50;
+    font-weight: 650;
+}
+
+.sidebar-link.active svg {
+    color: #A75F78;
+}
+
+/* BOTTOM SECTION */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: #EFE7E8;
+    margin-bottom: 16px;
+}
+
+.sidebar-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 13px 14px;
+    border: none;
+    border-radius: 11px;
+
+    background: transparent;
+    color: #9B6673;
+
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    background: #FBEDEF;
+    color: #A33F58;
+}
+
+.sidebar-version {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 10px;
+    color: #B1A5AC;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 25px 15px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        position: relative;
+        padding: 18px;
+        border-right: none;
+        border-bottom: 1px solid #EFE7E8;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 22px;
+    }
+
+    .sidebar-nav {
+        gap: 5px;
+    }
+
+    .sidebar-link {
+        padding: 11px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 18px;
+    }
+
+    .sidebar-version {
+        display: none;
+    }
+}
+
 
 
 /* =================================

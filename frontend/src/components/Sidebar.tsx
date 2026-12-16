@@ -6,7 +6,8 @@ import {
     ArrowLeftRight,
     UserRound,
     ShieldCheck,
-    LogOut
+    LogOut,
+    Wallet
 } from "lucide-react";
 
 interface SidebarProps {
@@ -23,41 +24,77 @@ function Sidebar({ isAdmin = false }: SidebarProps) {
 
     return (
         <aside className="sidebar">
-            <h2>Bank-Manage</h2>
 
-            <nav>
-                <NavLink to="/dashboard">
-                    <LayoutDashboard size={19} />
-                    Dashboard
-                </NavLink>
+            {/* Brand */}
+            <div className="sidebar-brand">
+                <div className="brand-icon">
+                    <Wallet size={23} />
+                </div>
 
-                <NavLink to="/transactions">
-                    <ReceiptText size={19} />
-                    Transactions
-                </NavLink>
+                <div className="brand-text">
+                    <h2>Bank<span>Manage</span></h2>
+                    <p>PERSONAL BANKING</p>
+                </div>
+            </div>
 
-                <NavLink to="/transfer">
-                    <ArrowLeftRight size={19} />
-                    Transfer
-                </NavLink>
+            {/* Navigation */}
+            <div className="sidebar-section">
+                <p className="sidebar-label">MENU</p>
 
-                <NavLink to="/profile">
-                    <UserRound size={19} />
-                    Profile Settings
-                </NavLink>
+                <nav className="sidebar-nav">
 
-                {isAdmin && (
-                    <NavLink to="/admin">
-                        <ShieldCheck size={19} />
-                        Admin Dashboard
+                    <NavLink to="/dashboard" className={({ isActive }) =>
+                        isActive ? "sidebar-link active" : "sidebar-link"
+                    }>
+                        <LayoutDashboard size={19} />
+                        <span>Dashboard</span>
                     </NavLink>
-                )}
-            </nav>
 
-            <button onClick={handleLogout}>
-                <LogOut size={19} />
-                Logout
-            </button>
+                    <NavLink to="/transactions" className={({ isActive }) =>
+                        isActive ? "sidebar-link active" : "sidebar-link"
+                    }>
+                        <ReceiptText size={19} />
+                        <span>Transactions</span>
+                    </NavLink>
+
+                    <NavLink to="/transfer" className={({ isActive }) =>
+                        isActive ? "sidebar-link active" : "sidebar-link"
+                    }>
+                        <ArrowLeftRight size={19} />
+                        <span>Transfer Money</span>
+                    </NavLink>
+
+                    <NavLink to="/profile" className={({ isActive }) =>
+                        isActive ? "sidebar-link active" : "sidebar-link"
+                    }>
+                        <UserRound size={19} />
+                        <span>Profile Settings</span>
+                    </NavLink>
+
+                    {isAdmin && (
+                        <NavLink to="/admin" className={({ isActive }) =>
+                            isActive ? "sidebar-link active" : "sidebar-link"
+                        }>
+                            <ShieldCheck size={19} />
+                            <span>Admin Dashboard</span>
+                        </NavLink>
+                    )}
+
+                </nav>
+            </div>
+
+            {/* Bottom section */}
+            <div className="sidebar-bottom">
+                <div className="sidebar-divider"></div>
+
+                <button className="sidebar-logout" onClick={handleLogout}>
+                    <LogOut size={19} />
+                    <span>Logout</span>
+                </button>
+
+                <p className="sidebar-version">BankManage · Secure Banking</p>
+            </div>
+
         </aside>
     );
 }
