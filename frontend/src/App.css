@@ -914,3 +914,256 @@ button:disabled {
     background: transparent;
     color: #80518F;
 }
+
+
+/* =========================================
+   PREMIUM DASHBOARD REDESIGN
+========================================= */
+
+.dashboard-layout {
+    background: #F7F4F1;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-main {
+    padding: 48px 55px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    margin-bottom: 38px;
+}
+
+.dashboard-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: #493345;
+}
+
+.dashboard-header p {
+    color: #968994;
+    font-size: 14px;
+}
+
+/* ACCOUNT SUMMARY */
+
+.account-summary {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    min-height: 270px;
+    border-radius: 22px;
+    background: linear-gradient(
+        125deg,
+        #67465E 0%,
+        #493345 65%,
+        #392B3B 100%
+    );
+    box-shadow: 0 15px 35px rgba(73, 51, 69, 0.16);
+}
+
+/* Decorative circles */
+
+.balance-card::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 50%;
+    right: -65px;
+    top: -95px;
+}
+
+.balance-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(217,160,169,0.09);
+    border-radius: 50%;
+    right: 35px;
+    bottom: -115px;
+}
+
+.balance-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.balance-card p:first-child {
+    color: #E9DDE5;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+}
+
+.balance-card h2 {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 25px 0;
+    color: #FFFFFF;
+}
+
+.balance-card p:last-child {
+    font-size: 13px;
+    color: #E8D9E2;
+}
+
+/* VISIBILITY BUTTON */
+
+.visibility-button {
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 12px;
+    background: rgba(255,255,255,0.08);
+    transition: 0.2s ease;
+}
+
+.visibility-button:hover {
+    background: rgba(255,255,255,0.18);
+}
+
+/* ACCOUNT INFORMATION */
+
+.details-card {
+    padding: 32px;
+    border: 1px solid #EEE5EB;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(73,51,69,0.04);
+}
+
+.details-card h3 {
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+.details-card p {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #F0E9ED;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ACCOUNT ACTIONS */
+
+.account-actions {
+    margin-top: 30px;
+    gap: 14px;
+}
+
+.account-actions button {
+    min-width: 145px;
+    padding: 15px 26px;
+    border-radius: 11px;
+    background: #67465E;
+    font-size: 14px;
+    box-shadow: 0 5px 12px rgba(73,51,69,0.10);
+}
+
+.account-actions button:hover {
+    background: #493345;
+    transform: translateY(-2px);
+}
+
+/* DEPOSIT / WITHDRAW FORM */
+
+.deposit-form {
+    max-width: 480px;
+    padding: 32px;
+    margin-top: 28px;
+    border: 1px solid #EEE5EB;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(73,51,69,0.06);
+}
+
+.deposit-form h3 {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.deposit-form input {
+    padding: 15px;
+    background: #FCFAFB;
+    border: 1px solid #E8DDE5;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.deposit-form input:focus {
+    border-color: #A77C99;
+    box-shadow: 0 0 0 3px rgba(167,124,153,0.12);
+}
+
+.deposit-form button {
+    padding: 13px 22px;
+    border-radius: 9px;
+}
+
+.deposit-form button:first-of-type {
+    background: #67465E;
+}
+
+.deposit-form button:last-of-type {
+    background: #F1E9EF;
+    color: #493345;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .dashboard-main {
+        padding: 32px 25px;
+    }
+
+    .account-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-main {
+        padding: 25px 17px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .balance-card {
+        min-height: 240px;
+        padding: 26px;
+    }
+
+    .balance-card h2 {
+        font-size: 29px;
+    }
+
+    .details-card {
+        padding: 24px;
+    }
+
+    .account-actions {
+        flex-direction: row;
+    }
+
+    .account-actions button {
+        flex: 1;
+        min-width: 0;
+        padding: 14px 10px;
+    }
+}

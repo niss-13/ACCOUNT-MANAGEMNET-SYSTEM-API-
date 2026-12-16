@@ -1,12 +1,16 @@
+
+from datetime import datetime, timedelta, timezone
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from fastapi.security import OAuth2PasswordRequestForm
 
 from app.database import get_db
 from app.models import User, Account
 from app.schemas.user import UserCreate, UserResponse, UserUpdate, ChangePassword
 from app.core.auth import create_access_token, get_current_user
 from app.core.security import hash_password, generate_account_number, verify_password
-from fastapi.security import OAuth2PasswordRequestForm
+
 
 router = APIRouter(
     prefix="/users",
@@ -14,6 +18,7 @@ router = APIRouter(
 )
 
 
+# Register a new user
 @router.post(
     "/register",
     response_model=UserResponse,
@@ -23,7 +28,6 @@ def register_user(
     user_data: UserCreate,
     db: Session = Depends(get_db)
 ):
-
     existing_user = db.query(User).filter(
         User.email == user_data.email
     ).first()
@@ -36,7 +40,6 @@ def register_user(
 
     hashed_password = hash_password(user_data.password)
 
-# new user object
     new_user = User(
         full_name=user_data.full_name,
         email=user_data.email,
@@ -53,7 +56,6 @@ def register_user(
         user_id=new_user.id,
         account_number=account_number,
         balance=0.00
-
     )
 
     db.add(new_account)
@@ -63,6 +65,7 @@ def register_user(
     return new_user
 
 
+# Login user
 @router.post("/login")
 def login_user(
     user_data: OAuth2PasswordRequestForm = Depends(),
@@ -72,27 +75,69 @@ def login_user(
         User.email == user_data.username
     ).first()
 
+    # Check whether user exists
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
 
-    if not verify_password(
-        user_data.password,
-        user.hashed_password
-    ):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid email or password"
-        )
+    # Check whether account is currently locked
+    now = datetime.now(timezone.utc)
 
+    if user.locked_until:
+        if user.locked_until > now:
+            remaining_time = int(
+                (user.locked_until - now).total_seconds() / 60
+            )
+
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Account temporarily locked. Try again in approximately {remaining_time + 1} minutes."
+            )
+
+        # Lockout period has expired
+        user.failed_login_attempts = 0
+        user.locked_until = None
+        db.commit()
+
+    # Check whether account is active
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Account is inactive"
         )
 
+    # Verify password
+    if not verify_password(
+        user_data.password,
+        user.hashed_password
+    ):
+        user.failed_login_attempts += 1
+
+        # Lock account after 5 failed attempts
+        if user.failed_login_attempts >= 5:
+            user.locked_until = now + timedelta(minutes=15)
+
+        db.commit()
+
+        if user.locked_until:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Too many failed login attempts. Account locked for 15 minutes."
+            )
+
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+
+    # Successful login: reset failed attempts
+    user.failed_login_attempts = 0
+    user.locked_until = None
+    db.commit()
+
+    # Generate JWT token
     access_token = create_access_token(
         data={"sub": str(user.id)}
     )
@@ -103,36 +148,35 @@ def login_user(
     }
 
 
+# Get logged-in user's profile
 @router.get("/me", response_model=UserResponse)
 def get_my_profile(
     current_user: User = Depends(get_current_user)
 ):
     return current_user
 
-# update the loggedin users profile
 
-
+# Update logged-in user's profile
 @router.put("/me", response_model=UserResponse)
 def update_my_profile(
     user_data: UserUpdate,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    # get only fields provided by the user
     update_data = user_data.model_dump(exclude_unset=True)
 
-    # check the user provided any fields
     if not update_data:
         raise HTTPException(
             status_code=400,
             detail="No fields provided for update"
         )
 
-    # check for any null value
     if any(value is None for value in update_data.values()):
-        raise HTTPException(status_code=400, detail="fields cannot be null")
+        raise HTTPException(
+            status_code=400,
+            detail="fields cannot be null"
+        )
 
-    # check if email belongs to other user
     if "email" in update_data:
         existing_user = db.query(User).filter(
             User.email == update_data["email"],
@@ -140,38 +184,27 @@ def update_my_profile(
         ).first()
 
         if existing_user:
-            raise HTTPException(status_code=409, detail="email already exists")
+            raise HTTPException(
+                status_code=409,
+                detail="email already exists"
+            )
 
-     # Update the provided fields
     for field, value in update_data.items():
         setattr(current_user, field, value)
 
-    # Save changes to the database
-    db.commit()
-    db.refresh(current_user)
-
-    return current_user
-
-    # Update the provided fields
-    for field, value in update_data.items():
-        setattr(current_user, field, value)
-
-    # Save changes to the database
     db.commit()
     db.refresh(current_user)
 
     return current_user
 
 
-# Change the logged-in user's password
-
+# Change logged-in user's password
 @router.put("/change-password")
 def change_password(
     password_data: ChangePassword,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    # Verify the current password
     if not verify_password(
         password_data.current_password,
         current_user.hashed_password
@@ -181,12 +214,14 @@ def change_password(
             detail="Current password is incorrect"
         )
 
-    # Hash the new password
-    new_hashed_password = hash_password(password_data.new_password)
+    new_hashed_password = hash_password(
+        password_data.new_password
+    )
 
-    # Update the password in the database
     current_user.hashed_password = new_hashed_password
 
     db.commit()
 
-    return {"message": "Password updated successfully"}
+    return {
+        "message": "Password updated successfully"
+    }
