@@ -1957,3 +1957,257 @@ button:disabled {
         width: 100%;
     }
 }
+
+/* =========================================
+   DASHBOARD - LARGER, SPACIOUS DESIGN
+========================================= */
+
+.dashboard-main {
+    padding: 50px 55px;
+    max-width: 1700px;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    margin-bottom: 45px;
+}
+
+.dashboard-header h1 {
+    font-size: 36px;
+}
+
+.dashboard-subtitle {
+    font-size: 16px;
+}
+
+.dashboard-eyebrow {
+    font-size: 12px;
+}
+
+.dashboard-user-badge {
+    padding: 13px 19px;
+}
+
+.dashboard-user-avatar {
+    width: 45px;
+    height: 45px;
+}
+
+.dashboard-user-badge strong {
+    font-size: 14px;
+}
+
+.dashboard-user-badge span {
+    font-size: 12px;
+}
+
+/* OVERVIEW */
+
+.dashboard-overview {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    margin-bottom: 50px;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+    min-height: 310px;
+    padding: 35px 38px;
+    border-radius: 23px;
+}
+
+.balance-card-label {
+    font-size: 15px;
+}
+
+.balance-icon {
+    width: 44px;
+    height: 44px;
+}
+
+.account-status {
+    font-size: 12px;
+    padding: 9px 13px;
+}
+
+.balance-amount {
+    margin: 42px 0 37px;
+}
+
+.balance-amount span {
+    font-size: 19px;
+}
+
+.balance-amount h2 {
+    font-size: 43px;
+}
+
+.balance-caption {
+    font-size: 11px;
+}
+
+.balance-card-bottom p {
+    font-size: 15px;
+}
+
+.balance-visibility {
+    font-size: 13px;
+    padding: 10px 15px;
+}
+
+/* ACCOUNT INFORMATION */
+
+.account-info-card {
+    padding: 30px;
+    border-radius: 23px;
+}
+
+.section-heading h3,
+.dashboard-section-title h3 {
+    font-size: 21px;
+}
+
+.card-eyebrow {
+    font-size: 11px;
+}
+
+.account-info-item {
+    padding: 15px 0;
+    gap: 15px;
+}
+
+.info-icon {
+    width: 43px;
+    height: 43px;
+}
+
+.account-info-item span {
+    font-size: 12px;
+}
+
+.account-info-item strong {
+    font-size: 14px;
+}
+
+/* QUICK ACTIONS */
+
+.dashboard-actions-section {
+    margin-bottom: 40px;
+}
+
+.dashboard-section-title {
+    margin-bottom: 23px;
+}
+
+.dashboard-section-title > p {
+    font-size: 14px;
+}
+
+.dashboard-action-grid {
+    gap: 23px;
+}
+
+.dashboard-action-card {
+    padding: 27px;
+    gap: 20px;
+    min-height: 105px;
+    border-radius: 18px;
+}
+
+.action-icon {
+    width: 55px;
+    height: 55px;
+}
+
+.action-text strong {
+    font-size: 16px;
+}
+
+.action-text span {
+    font-size: 13px;
+}
+
+.action-arrow {
+    width: 22px;
+    height: 22px;
+}
+
+/* MONEY FORMS */
+
+.money-form-card {
+    max-width: 720px;
+    padding: 32px;
+    border-radius: 20px;
+}
+
+.money-form-header h3 {
+    font-size: 21px;
+}
+
+.money-form-card label {
+    font-size: 14px;
+}
+
+.money-input-wrapper input {
+    font-size: 17px;
+    padding: 17px 0;
+}
+
+.money-input-wrapper span {
+    font-size: 15px;
+}
+
+.money-submit-button,
+.money-cancel-button {
+    font-size: 14px;
+    padding: 15px 22px;
+}
+
+.money-form-message {
+    font-size: 14px;
+    padding: 14px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .dashboard-main {
+        padding: 38px 30px;
+    }
+
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .dashboard-main {
+        padding: 25px 17px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 27px;
+    }
+
+    .balance-card {
+        min-height: 270px;
+        padding: 25px 20px;
+    }
+
+    .balance-amount h2 {
+        font-size: 32px;
+    }
+
+    .account-info-card {
+        padding: 23px 19px;
+    }
+
+    .dashboard-action-card {
+        min-height: 90px;
+        padding: 19px;
+    }
+}
